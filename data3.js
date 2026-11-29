@@ -1,0 +1,48 @@
+(function(){
+const R=[
+["واجهات وويب","موك أب لشاشة تطبيق","Clean modern mobile app UI mockup for [APP], floating on a soft gradient background, three phone screens at slight angles, rounded cards, consistent palette [COLORS], realistic glass reflections, dribbble style presentation.","صور"],
+["واجهات وويب","هيرو لصفحة هبوط","Landing page hero section design for [PRODUCT], big headline area, supporting subtext, call-to-action button, soft 3D illustration on the right, plenty of whitespace, modern SaaS style, light theme, 16:9 desktop screenshot look.","صور"],
+["واجهات وويب","داشبورد تحليلات","Analytics dashboard UI, dark theme, line and bar charts, KPI cards, sidebar navigation, subtle glow accents in [COLORS], crisp typography, realistic data, desktop screenshot.","صور"],
+["واجهات وويب","أيقونات واجهة موحدة","Set of 24 UI icons for [APP], consistent 2px rounded line style, 24px grid, single color on light gray background, neatly aligned grid, vector look.","صور"],
+["واجهات وويب","كود لصفحة بسيطة","اكتب كود HTML وCSS وJavaScript لصفحة هبوط واحدة عن [الموضوع]: هيدر، قسم رئيسي، 3 مميزات، وفوتر. تصميم داكن عصري، متجاوب مع الموبايل، ودعم كامل للعربية RTL بدون مكتبات خارجية.","نص"],
+["بوسترات","بوستر فيلم رعب","Horror movie poster, an old empty corridor with a single flickering light, thick fog, desaturated greens, a faint silhouette at the far end, grainy film look, big space for title, vertical, no text.","صور"],
+["بوسترات","بوستر حفلة موسيقى","Music festival poster, silhouettes of crowd with raised hands in front of vivid stage lights, magenta and cyan beams, smoke, energetic composition, space for lineup text, 4:5, no text.","صور"],
+["بوسترات","بوستر توعوي / صحي","Health awareness poster, friendly flat illustration of [TOPIC], calm blue and green palette, simple shapes, clear space for headline and 3 tips, 4:5, no text.","صور"],
+["بوسترات","بوستر افتتاح محل","Grand opening poster for a [SHOP TYPE], ribbon cutting scene stylized, balloons and confetti, bright optimistic colors, clear top area for shop name and bottom area for date, 4:5, no text.","صور"],
+["بورتريه","بورتريه رسم زيتي كلاسيكي","Classical oil painting portrait of the person in the reference, keep the face recognizable, rich chiaroscuro lighting, dark background, visible brush strokes, museum quality.","صور"],
+["بورتريه","صورة بروفايل بخلفية ملونة","Friendly headshot of the person in the reference, same face and skin tone, solid [COLOR] studio background, soft even lighting, slight smile, shoulders visible, clean and modern.","صور"],
+["بورتريه","شخصية سوبر هيرو","Turn the person in the reference into a comic-style superhero, keep the face recognizable, bold costume in [COLORS], heroic low-angle pose, city skyline behind, dynamic lighting, high detail.","صور"],
+["منتجات","صورة قهوة دافئة","Cup of coffee with latte art on a wooden table by a window, morning light, soft steam, a book beside it, warm tones, shallow depth of field, 4:5.","صور"],
+["منتجات","حقيبة / أزياء","Fashion editorial still life of a [BAG], placed on a stone ledge with soft shadows, neutral sand background, natural sunlight, minimalist, high fashion magazine look.","صور"],
+["منتجات","سماعات بنيون","Wireless headphones floating with neon rim light, dark gradient background, subtle reflections on the glossy surface, product hero shot, cyan and magenta accents.","صور"],
+["لوجو وهوية","لوجو بحرف واحد","Monogram logo using the letter '[LETTER]', bold geometric construction, negative space cut, single color, centered on off-white background, vector style, no extra text.","صور"],
+["لوجو وهوية","لوجو مطعم","Restaurant logo for [NAME], hand-drawn badge style, ingredients icon in the center, circular layout, two earthy colors, clean vector, white background.","صور"],
+["لوجو وهوية","كارت شخصي أنيق","Business card mockup, front and back, minimalist design for [NAME] [JOB], premium paper texture, soft shadow, neutral background, color accent [COLOR], top view.","صور"],
+["سوشيال","فريم بوست اقتباس","Social media quote post template, big quotation marks, bold typography area, gradient background in [COLORS], subtle grain, balanced margins, 1:1, no text.","صور"],
+["سوشيال","كوفر ريلز","Reels cover design, vertical 9:16, main subject in the lower third, bold title area at the top, vibrant gradient, safe margins for UI overlays, no text.","صور"],
+["سوشيال","بوست ثقافي يومي","Daily knowledge post background, minimal paper texture, small icon in the corner, large calm space for a fact or quote, soft pastel [COLOR], 4:5, no text.","صور"],
+["مشاهد وخلفيات","ليلة مطيرة في المدينة","Rainy city street at night, neon signs reflected on wet asphalt, lone person with an umbrella, cinematic wide shot, shallow depth of field, moody blue and magenta.","صور"],
+["مشاهد وخلفيات","مكتبة قديمة","Grand old library with tall wooden shelves, warm lamps, floating dust in light beams, cozy mysterious atmosphere, ultra detailed, wide.","صور"],
+["مشاهد وخلفيات","شاطئ هادئ","Quiet beach at sunrise, soft pastel sky, gentle waves, footprints in the sand, minimalist composition, calm, 16:9.","صور"],
+["مشاهد وخلفيات","غابة سحرية","Magical forest with glowing mushrooms and fireflies, mist between giant trees, soft teal and purple light, fantasy illustration, rich detail.","صور"],
+["إنفوجرافيك","هرم / مستويات","Pyramid diagram infographic with 5 levels, each level different color, simple icons on the left, placeholder text lines on the right, clean flat design, 4:5.","صور"],
+["إنفوجرافيك","خريطة ذهنية","Mind map infographic with a central idea and 6 branches, rounded nodes, color-coded branches, small icons, clean white background, 16:9.","صور"],
+["إنفوجرافيك","مقارنة منتجين","Side by side product comparison infographic template, two columns, checkmarks and crosses, icons, balanced layout, modern flat style, placeholder text.","صور"],
+["فيديو","مشهد بحري هادئ","Slow aerial shot over a calm turquoise sea at sunset, gentle waves, a small sailboat in the distance, warm golden light, smooth cinematic motion, 8 seconds.","فيديو"],
+["فيديو","لوجو يظهر بحركة","Logo reveal animation: particles gather and form the logo at the center, subtle glow, dark background, smooth ease, short flash at the end, 4 seconds.","فيديو"],
+["فيديو","تجربة منتج Unboxing","Hands unboxing [PRODUCT] on a clean white table, top-down camera, smooth natural movement, soft light, satisfying close-up of opening the lid, 6 seconds.","فيديو"],
+["فيديو","شخصية كرتونية تمشي","A cute cartoon character walking happily through a colorful city street, smooth 2D animation style, bouncy movement, bright colors, 5 seconds, loop friendly.","فيديو"],
+["كتابة وأفكار","وصف لصورة للـ ALT","اكتب وصف بديل (ALT text) قصير ومفيد بالعربية لصورة [وصف الصورة]، في جملة واحدة أقل من 125 حرف، بدون عبارة 'صورة لـ'.","نص"],
+["كتابة وأفكار","أفكار هوك لأول 3 ثواني","اقترح 10 هوكات قوية لأول 3 ثواني في فيديو عن [الموضوع]. نوّع بين سؤال، رقم صادم، معلومة غريبة، وحكاية قصيرة. بالعامية المصرية وكل هوك أقل من 12 كلمة.","نص"],
+["كتابة وأفكار","رد احترافي على عميل","اكتب رد قصير ومحترم على عميل طلب [الطلب] بسعر أقل من سعري. وضّح القيمة اللي هيحصل عليها، واعرض بديلين بأسعار مختلفة، من غير ما أبان يائس.","نص"],
+["كتابة وأفكار","برومبت لشرح فكرة","اشرح لي [الموضوع] كأنك بتشرح لطفل عنده 12 سنة، بمثال من الحياة اليومية في مصر، وبعدين اديني 3 أسئلة اختبر بيها فهمي.","نص"],
+["كتابة وأفكار","تحسين سيرة ذاتية","راجع الـ CV ده كأنك مسؤول توظيف في [المجال]. اديني 5 نقاط ضعف، وأعد كتابة أول 3 نقاط في الخبرات بصيغة إنجازات بأرقام. الـ CV: [الصق النص]","نص"],
+["ستايلات","ستايل Low Poly","[SUBJECT], low poly 3D style, faceted triangles, flat shading, vivid gradient colors, clean background, modern, no text.","صور"],
+["ستايلات","ستايل Pixel Art","[SUBJECT], 16-bit pixel art, limited 16-color palette, crisp pixels, retro game scene, no anti-aliasing, no text.","صور"],
+["ستايلات","ستايل Double Exposure","Double exposure of a [SUBJECT] silhouette blended with a misty forest landscape, soft gradient, white background, artistic, high contrast.","صور"],
+["ستايلات","ستايل Glassmorphism 3D","[SUBJECT], frosted glass 3D objects, soft translucent materials, pastel gradients, subtle light refraction, clean studio background, modern.","صور"]
+];
+const T=R.map((r,i)=>({id:"y"+i,cat:r[0],title:r[1],tool:r[3],desc:"برومبت جاهز، بدّل الكلمات بين الأقواس [ ] بفكرتك.",text:r[2]}));
+PROMPTS.push(...T);
+if(!CATS.includes("واجهات وويب"))CATS.splice(CATS.indexOf("ستايلات"),0,"واجهات وويب");
+})();
