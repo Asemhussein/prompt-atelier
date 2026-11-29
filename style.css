@@ -49,3 +49,8 @@ button:hover{border-color:var(--a);transform:translateY(-1px)}
 footer{border-top:1px solid var(--bd);padding:26px 0;text-align:center;color:var(--mu);font-size:14px;position:relative}
 @media(max-width:560px){.bar{gap:6px}.logo{font-size:15px;white-space:nowrap}.logo i{width:28px;height:28px}button{padding:7px 10px;font-size:13px;white-space:nowrap}#favBtn{font-size:0}#favBtn:before{content:"♥ ";font-size:13px}#favBtn span{font-size:13px}}
 .art{height:92px;margin:-20px -20px 4px;border-radius:var(--r) var(--r) 0 0;display:grid;place-items:center;font-size:38px;position:relative;overflow:hidden}.art:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#fff5,transparent 55%)}.art span{position:relative;filter:drop-shadow(0 4px 8px #0005)}
+.art.img{padding:0;background:var(--card2)}.art.img:before{display:none}.art.img img{width:100%;height:100%;object-fit:cover;display:block}.art{height:150px}.art.img{height:200px}
+.art,.art.img{height:240px}.art.img img{object-position:center 55%}
+.art{height:150px}.art.img{height:auto;aspect-ratio:4/5}.art.img img{object-position:center}
+.grid{align-items:start}
+.grid{display:block;column-width:300px;column-gap:16px;align-items:initial}.card{break-inside:avoid;margin-bottom:16px;display:flex;width:100%}
