@@ -102,6 +102,19 @@ P.smile=P.mood;P.drop=P.color;P.sparkle=P.spark;P.rocket=P.rocket||P.plane;
 const MULTI=[{k:'qual',t:'الجودة',i:'star',vis:1,o:[['تفاصيل عالية','ultra detailed','sparkle'],['حدة عالية','sharp focus','target'],['دقة 8K','8K resolution','frame'],['ألوان متوازنة','balanced color grading','color'],['تكوين احترافي','professional composition','grid'],['ظلال واقعية','realistic shadows and reflections','contrast'],['خامات دقيقة','fine material detail','layers'],['تقييم فني عالي','award-winning quality','crown']]},
 {k:'neg',t:'تجنّب',i:'ban',vis:1,o:[['نص مشوّه','distorted or garbled text','text'],['أيادي مشوّهة','malformed hands','ban'],['علامات مائية','watermarks','ban'],['ضبابية','blur and noise','blur'],['تشبّع زايد','oversaturation','color'],['عناصر زيادة','cluttered extra objects','square']]}];
 const ALL=[...G,...MULTI];
+const styL=v=>{const o=ALL[0].o.find(x=>x[1]===v);return o?lab(ALL[0],o):v};
+const T=I18.T,UL=()=>I18.lang;
+const BX={ar:{ol_en:'English',ol_ar:'عربي',untitled:'برومبت مخصص',fromb:'تم إنشاؤه من منشئ البرومبت',dir:'اتجاه'},en:{ol_en:'English',ol_ar:'Arabic',untitled:'Custom prompt',fromb:'Created with the prompt builder',dir:'Direction'}};
+const X=k=>BX[UL()][k];
+const cap=v=>v?v.charAt(0).toUpperCase()+v.slice(1):v;
+const RATIO_EN={'1:1':'1:1 Square','4:5':'4:5 Post','9:16':'9:16 Story','16:9':'16:9 Wide','3:2':'3:2','2:3':'2:3 Poster'};
+const enL=(g,o)=>g.k==='ratio'?(RATIO_EN[o[1]]||o[1]):cap(String(o[1]).replace(/ palette$/,''));
+const lab=(g,o)=>UL()==='ar'?o[0]:enL(g,o);
+const OLK='bol';const st_ol=()=>localStorage.getItem(OLK)==='ar'?'ar':'en';
+const gtitle=g=>T('g_'+g.k);
+const CATEN={poster:'Poster',portrait:'Portrait',product:'Product',logo:'Logo',social:'Social',scene:'Scene',info:'Infographic',video:'Video',write:'Writing',ui:'UI'};
+const catLab=c=>UL()==='ar'?c[1]:CATEN[c[0]];
+const typLab=o=>UL()==='ar'?o[0]:cap(o[1]);
 const TYPO=[['خط عريض','bold modern sans-serif'],['سيريف أنيق','elegant serif'],['هندسي','clean geometric sans-serif'],['خط يد','expressive handwritten script'],['خط عربي ثلث','Arabic thuluth calligraphy'],['خط عربي كوفي','Arabic kufic lettering']];
 const POS=[['فوق يمين','top-right'],['فوق شمال','top-left'],['تحت يمين','bottom-right'],['تحت شمال','bottom-left'],['تحت في النص','bottom-center']];
 const lsg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -115,25 +128,25 @@ const optKey=(k,v)=>k+'|'+v;
 const isOn=(g,v)=>st.multi[g.k]?st.multi[g.k].has(v):st.sel[g.k]===v;
 const optBtn=(g,o)=>{const on=isOn(g,o[1]),f=st.fav.has(optKey(g.k,o[1]));
 const ic=g.pal?`<i class="sw" style="background:linear-gradient(135deg,${o[2]},${o[3]})"></i>`:`<span class="oi">${I(o[2])}</span>`;
-return `<div class="opt${on?' on':''}" role="button" tabindex="0" data-g="${g.k}" data-v="${esc(o[1])}">${ic}<span class="ol">${o[0]}</span><span class="fv${f?' fon':''}" data-fk="${g.k}" data-fv="${esc(o[1])}" title="مفضلة">${I('star')}</span></div>`};
+return `<div class="opt${on?' on':''}" role="button" tabindex="0" data-g="${g.k}" data-v="${esc(o[1])}">${ic}<span class="ol">${esc(lab(g,o))}</span><span class="fv${f?' fon':''}" data-fk="${g.k}" data-fv="${esc(o[1])}" title="${esc(T('fav'))}">${I('star')}</span></div>`};
 function profBlock(){const p=cur();
-let h=`<div class="sec prof">${secH('users','البروفايلات','أشخاص وبراندات بإعداداتهم')}<div class="plist">
-<button class="pchip${!p?' on':''}" data-p=""><i class="av none">${I('x')}</i>بدون</button>`;
+let h=`<div class="sec prof">${secH('users',T('b_profiles'),T('b_profiles_s'))}<div class="plist">
+<button class="pchip${!p?' on':''}" data-p=""><i class="av none">${I('x')}</i>${T('b_none')}</button>`;
 h+=st.profs.map(x=>`<button class="pchip${x.id===st.prof?' on':''}" data-p="${x.id}"><i class="av" style="background:linear-gradient(${x.ang||135}deg,${x.c1},${x.c2})">${I(x.type==='brand'?'building':'user')}</i>${esc(x.name)}</button>`).join('');
-h+=`<button class="pchip add" id="padd"><i class="av none">${I('plus')}</i>بروفايل جديد</button></div>`;
-if(p)h+=`<div class="pinfo"><div class="pgrad" style="background:linear-gradient(${p.ang||135}deg,${p.c1},${p.c2})"></div><div class="pm"><b>${esc(p.name)}</b><span>${p.type==='brand'?'براند':'شخص'} · ${esc(p.style||'بدون ستايل محدد')}</span><div class="dots"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i>${p.c3?`<i style="background:${p.c3}"></i>`:''}</div></div><button id="pedit">${I('edit')}تعديل</button></div>`;
-else h+=`<p class="hint">اعمل بروفايل لشخص أو براند (ألوانه، التدرج، الستايل، الخط) وهيتطبق على أي برومبت تعمله.</p>`;
+h+=`<button class="pchip add" id="padd"><i class="av none">${I('plus')}</i>${T('b_newp')}</button></div>`;
+if(p)h+=`<div class="pinfo"><div class="pgrad" style="background:linear-gradient(${p.ang||135}deg,${p.c1},${p.c2})"></div><div class="pm"><b>${esc(p.name)}</b><span>${p.type==='brand'?T('b_brand'):T('b_person')} · ${esc(p.style?styL(p.style):T('b_nostyle'))}</span><div class="dots"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i>${p.c3?`<i style="background:${p.c3}"></i>`:''}</div></div><button id="pedit">${I('edit')}${T('b_edit')}</button></div>`;
+else h+=`<p class="hint">${T('b_hint_p')}</p>`;
 return h+'</div>'}
 function favBlock(){const items=[];ALL.forEach(g=>g.o.forEach(o=>{if(st.fav.has(optKey(g.k,o[1])))items.push([g,o])}));
-return `<div class="sec favs">${secH('star','المفضلة','اضغط النجمة على أي اختيار')}${items.length?`<div class="opts">${items.map(([g,o])=>optBtn(g,o)).join('')}</div>`:'<p class="hint">لسه مفيش مفضلة. اضغط النجمة جنب أي اختيار عشان يظهر هنا ويبقى في إيدك بسرعة.</p>'}</div>`}
+return `<div class="sec favs">${secH('star',T('b_favs'),T('b_favs_s'))}${items.length?`<div class="opts">${items.map(([g,o])=>optBtn(g,o)).join('')}</div>`:`<p class="hint">${T('b_favs_empty')}</p>`}</div>`}
 function build(){let h=profBlock()+favBlock();
-h+=`<div class="sec">${secH('spark','الفئات','اختار أكتر من واحدة')}<div class="cats">${CATS.map(c=>`<button class="cat${st.cats.has(c[0])?' on':''}" data-c="${c[0]}">${I(c[0])}<span>${c[1]}</span></button>`).join('')}</div></div>`;
-h+=`<div class="sec">${secH('note','الفكرة الأساسية')}<div class="f"><label>${I('note')}الموضوع (بالإنجليزي أو العربي)</label><input class="t" dir="auto" id="subject" placeholder="مثال: a glass perfume bottle on black marble" value="${esc(st.subject)}"></div>`;
-if(st.cats.has('poster')||st.cats.has('social')||st.cats.has('logo'))h+=`<div class="f"><label>${I('text')}النص اللي يظهر على التصميم (اختياري)</label><input class="t" dir="auto" id="head" placeholder="مثال: Summer Sale" value="${esc(st.head)}"></div>`;
+h+=`<div class="sec">${secH('spark',T('b_cats'),T('b_cats_s'))}<div class="cats">${CATS.map(c=>`<button class="cat${st.cats.has(c[0])?' on':''}" data-c="${c[0]}">${I(c[0])}<span>${catLab(c)}</span></button>`).join('')}</div></div>`;
+h+=`<div class="sec">${secH('note',T('b_idea'))}<div class="f"><label>${I('note')}${T('b_subject')}</label><input class="t" dir="auto" id="subject" placeholder="${esc(T('b_subject_ph'))}" value="${esc(st.subject)}"></div>`;
+if(st.cats.has('poster')||st.cats.has('social')||st.cats.has('logo'))h+=`<div class="f"><label>${I('text')}${T('b_head')}</label><input class="t" dir="auto" id="head" placeholder="${esc(T('b_head_ph'))}" value="${esc(st.head)}"></div>`;
 h+='</div>';
 const gs=ALL.filter(g=>g.only?rel(g):(!g.vis||showVis()));
-h+=gs.map(g=>`<div class="sec">${secH(g.i,g.t,st.multi[g.k]?'اختيار متعدد':'')}<div class="opts">${g.o.map(o=>optBtn(g,o)).join('')}</div></div>`).join('');
-h+=`<div class="sec">${secH('note','ملاحظات إضافية')}<textarea class="t" dir="auto" id="notes" placeholder="أي تفاصيل تانية...">${esc(st.notes)}</textarea></div>`;
+h+=gs.map(g=>`<div class="sec">${secH(g.i,gtitle(g),st.multi[g.k]?T('b_multi'):'')}<div class="opts">${g.o.map(o=>optBtn(g,o)).join('')}</div></div>`).join('');
+h+=`<div class="sec">${secH('note',T('b_notes'))}<textarea class="t" dir="auto" id="notes" placeholder="${esc(T('b_notes_ph'))}">${esc(st.notes)}</textarea></div>`;
 $('#form').innerHTML=h;wire();gen()}
 const NAMES=[['red',[225,29,72]],['orange',[251,146,60]],['gold',[212,164,55]],['yellow',[245,220,70]],['green',[34,170,90]],['emerald',[4,120,87]],['teal',[20,184,166]],['cyan',[34,211,238]],['sky blue',[70,150,230]],['blue',[40,90,220]],['navy',[13,27,76]],['violet',[139,108,255]],['purple',[130,60,190]],['magenta',[220,50,170]],['pink',[244,114,182]],['brown',[130,80,50]],['white',[245,245,245]],['light gray',[190,190,200]],['gray',[110,110,120]],['black',[15,15,20]]];
 function cname(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return h;const n=parseInt(m[1],16),c=[n>>16,n>>8&255,n&255];let b=NAMES[0],d=1e9;NAMES.forEach(x=>{const e=(x[1][0]-c[0])**2+(x[1][1]-c[1])**2+(x[1][2]-c[2])**2;if(e<d){d=e;b=x}});return `${b[0]} (${h.toLowerCase()})`}
@@ -142,8 +155,40 @@ if(p.style)t+=`; signature style: ${p.style}`;if(p.typo)t+=`; typography: ${p.ty
 if(p.sig)t+=`; place the signature "${p.sig}" at the ${p.pos||'bottom-right'} corner, small and tidy`;
 if(p.notes)t+=`; ${p.notes}`;return t+'.'}
 function lead(){const names=CATS.filter(c=>st.cats.has(c[0])).map(c=>c[2]);return names.length<2?(names[0]||''):names.slice(0,-1).join(', ')+' and '+names[names.length-1]}
+
+const ARN={red:'أحمر',orange:'برتقالي',gold:'ذهبي',yellow:'أصفر',green:'أخضر',emerald:'زمردي',teal:'تيل',cyan:'سيان','sky blue':'أزرق سماوي',blue:'أزرق',navy:'كحلي',violet:'بنفسجي',purple:'أرجواني',magenta:'ماجنتا',pink:'وردي',brown:'بني',white:'أبيض','light gray':'رمادي فاتح',gray:'رمادي',black:'أسود'};
+function cnameAr(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return h;const n=parseInt(m[1],16),c=[n>>16,n>>8&255,n&255];let b=NAMES[0],d=1e9;NAMES.forEach(x=>{const e=(x[1][0]-c[0])**2+(x[1][1]-c[1])**2+(x[1][2]-c[2])**2;if(e<d){d=e;b=x}});return `${ARN[b[0]]||b[0]} (${h.toLowerCase()})`}
+const AL=(k,v)=>{const g=ALL.find(x=>x.k===k),o=g&&g.o.find(x=>x[1]===v);return o?(k==='ratio'?v:o[0]):v};
+const alist=(k,set)=>[...set].map(v=>AL(k,v));
+const TL_=(list,v)=>{const o=list.find(x=>x[1]===v);return o?o[0]:v};
+function profAr(){const p=cur();if(!p)return'';let t=`\nهوية ${p.name}: اللون الأساسي ${cnameAr(p.c1)}، الثانوي ${cnameAr(p.c2)}`;if(p.c3)t+=`، لون التمييز ${cnameAr(p.c3)}`;t+=`؛ تدرج ناعم من ${cnameAr(p.c1)} إلى ${cnameAr(p.c2)} بزاوية ${p.ang||135} درجة`;
+if(p.style)t+=`؛ الستايل المميز: ${AL('style',p.style)}`;if(p.typo)t+=`؛ الخط: ${TL_(TYPO,p.typo)}`;
+if(p.sig)t+=`؛ ضع التوقيع "${p.sig}" بحجم صغير ومرتب، مكانه: ${TL_(POS,p.pos||"bottom-right")}`;
+if(p.notes)t+=`؛ ${p.notes}`;return t+'.'}
+function genAr(){const s=st.sel,c=st.cats;let out='';const A=k=>s[k]?AL(k,s[k]):'';
+if(c.has('write')&&c.size==1){
+out=`اكتب ${A('len')||'نص مختصر'} باللغة ${A('lang')||'العربية'} عن: ${st.subject||'[الموضوع]'}.\nالنبرة: ${A('tone')||'احترافية'}. ابدأ بجملة افتتاحية قوية، وبنية واضحة، وختام فيه دعوة للتصرف.`;
+const pp=cur();if(pp)out+=`\nاكتب بأسلوب ${pp.name}${pp.notes?': '+pp.notes:''}.`;return out}
+const w=c.has('write'),names=CATS.filter(x=>c.has(x[0])).map(x=>x[1]).join(' و');
+out=`صمّم ${names}: ${st.subject||'[الموضوع]'}.`;
+const d=['style','light','mood','color','mat','cam'].map(A).filter(Boolean);if(d.length)out+=`\nالاتجاه الفني: ${d.join('، ')}.`;
+const sc=['bg','comp'].map(A).filter(Boolean);if(sc.length)out+=`\nالمشهد: ${sc.join('، ')}.`;
+out+=profAr();
+if(c.has('portrait'))out+=`\nحافظ على الوجه ولون البشرة والشعر للشخص في الصورة المرجعية تماماً كما هم.`;
+if(c.has('logo'))out+=`\nاللوجو: ${A('shape')||'علامة بسيطة لا تُنسى'}، أشكال فيكتور بسيطة، واضح في الأحجام الصغيرة، في المنتصف على خلفية سادة.`;
+if(c.has('ui'))out+=`\nالواجهة: ${A('plat')||'صفحة ويب'}، تسلسل بصري واضح، مسافات منتظمة، خطوط مقروءة.`;
+if(c.has('video'))out+=`\nالحركة: ${A('motion')||'حركة كاميرا ناعمة'}، المدة ${A('dur')||'5 ثواني'}، حركة طبيعية بدون وميض.`;
+if(c.has('info'))out+=`\nالتخطيط: إنفوجرافيك نظيف بأقسام واضحة وأيقونات بسيطة وترتيب قراءة قوي.`;
+if(st.head&&(c.has('poster')||c.has('social')||c.has('logo')))out+=`\nالنص على التصميم: "${st.head}"، واضح وبدون أخطاء إملائية.`;
+else if(c.has('poster')||c.has('social'))out+=`\nاترك مساحة فاضية نظيفة للعنوان.`;
+if(w)out+=`\nواكتب كمان النص المناسب بلغة ${A('lang')||'عربية'}، بنبرة ${A('tone')||'احترافية'}.`;
+if(st.multi.qual.size)out+=`\nالجودة: ${alist('qual',st.multi.qual).join('، ')}.`;
+if(s.ratio)out+=`\nالمقاس: ${s.ratio}.`;
+if(st.notes.trim())out+=`\nإضافي: ${st.notes.trim()}`;
+if(st.multi.neg.size)out+=`\nتجنّب: ${alist('neg',st.multi.neg).join('، ')}.`;
+return out}
 function gen(){const s=st.sel,c=st.cats;let out='';
-if(!c.size){out='';}else if(c.has('write')&&c.size==1){
+if(st_ol()==='ar'&&c.size){out=genAr()}else if(!c.size){out='';}else if(c.has('write')&&c.size==1){
 out=`Write ${s.len||'a concise piece'} in ${s.lang||'English'} about: ${st.subject||'[TOPIC]'}.\nTone: ${s.tone||'professional'}. Use a strong opening line, clear structure, and a confident closing call to action.`;
 const pp=cur();if(pp)out+=`\nWrite in the voice of ${pp.name}${pp.notes?': '+pp.notes:''}.`;
 }else{const w=c.has('write');
@@ -164,31 +209,32 @@ if(st.multi.qual.size)out+=`\nQuality: ${[...st.multi.qual].join(', ')}.`;
 if(s.ratio)out+=`\nAspect ratio: ${s.ratio}.`;
 if(st.notes.trim())out+=`\nExtra: ${st.notes.trim()}`;
 if(st.multi.neg.size)out+=`\nAvoid: ${[...st.multi.neg].join(', ')}.`}
-st.out=out;const r=$('#res');r.textContent=out||'اختار فئة وابدأ...';r.classList.toggle('empty',!out);$('#cnt').textContent=out?out.split(/\s+/).length+' كلمة':''}
+st.out=out;const r=$('#res');r.dir=st_ol()==='ar'?'rtl':'ltr';r.textContent=out||T('b_start');r.classList.toggle('empty',!out);$('#cnt').textContent=out?out.split(/\s+/).length+' '+T('b_words'):''}
 function applyProf(p){if(!p)return;const sty=ALL[0].o.find(o=>o[1]===p.style);if(sty)st.sel.style=p.style;const lt=G[1].o.find(o=>o[1]===p.light);if(lt)st.sel.light=p.light}
 function openEdit(p){st.edit=p?{...p}:{id:'p'+Date.now(),type:'brand',name:'',c1:'#8b6cff',c2:'#22d3ee',c3:'',ang:135,style:'',light:'',typo:'',sig:'',pos:'bottom-right',notes:'',isNew:true};renderEdit()}
-function chips(name,list,val,valIdx=1){return `<div class="opts">${list.map(o=>`<div class="opt${val===o[valIdx]?' on':''}" role="button" data-e="${name}" data-v="${esc(o[valIdx])}"><span class="ol">${o[0]}</span></div>`).join('')}</div>`}
+const chipLab=(name,o)=>name==='typo'||name==='pos'?typLab(o):(name==='style'?lab(ALL[0],o):lab(G[1],o));
+function chips(name,list,val,valIdx=1){return `<div class="opts">${list.map(o=>`<div class="opt${val===o[valIdx]?' on':''}" role="button" data-e="${name}" data-v="${esc(o[valIdx])}"><span class="ol">${esc(chipLab(name,o))}</span></div>`).join('')}</div>`}
 function renderEdit(){const e=st.edit,m=$('#pm');if(!e){m.classList.remove('show');return}
 const inp=(k,l,ph)=>`<div class="f"><label>${l}</label><input class="t" dir="auto" data-ei="${k}" placeholder="${ph||''}" value="${esc(e[k])}"></div>`;
 const col=(k,l)=>`<label class="cp"><input type="color" data-ei="${k}" value="${e[k]||'#8b6cff'}"><span>${l}</span></label>`;
-m.innerHTML=`<div class="pbox"><div class="pbh"><b>${e.isNew?'بروفايل جديد':'تعديل البروفايل'}</b><button id="pclose">${I('x')}</button></div>
-<div class="f"><label>النوع</label><div class="opts"><div class="opt${e.type==='person'?' on':''}" role="button" data-e="type" data-v="person"><span class="oi">${I('user')}</span><span class="ol">شخص</span></div><div class="opt${e.type==='brand'?' on':''}" role="button" data-e="type" data-v="brand"><span class="oi">${I('building')}</span><span class="ol">براند</span></div></div></div>
-${inp('name','الاسم','مثال: Asemiano Studio')}
-<div class="f"><label>الألوان والتدرج</label><div class="cps">${col('c1','أساسي')}${col('c2','ثانوي')}${col('c3','تمييز (اختياري)')}</div><div id="gprev" class="pgrad big" style="background:linear-gradient(${e.ang||135}deg,${e.c1},${e.c2})"></div>
-<div class="opts" style="margin-top:8px">${[[ '↘',135],['↓',180],['→',90],['↗',45]].map(a=>`<div class="opt${+e.ang===a[1]?' on':''}" role="button" data-e="ang" data-v="${a[1]}"><span class="ol">اتجاه ${a[0]}</span></div>`).join('')}</div></div>
-<div class="f"><label>الستايل المفضل</label>${chips('style',ALL[0].o,e.style)}</div>
-<div class="f"><label>الإضاءة المفضلة</label>${chips('light',G[1].o,e.light)}</div>
-<div class="f"><label>الخط</label>${chips('typo',TYPO,e.typo)}</div>
-${inp('sig','التوقيع / الهاندل (اختياري)','@asemiano')}
-<div class="f"><label>مكان التوقيع</label>${chips('pos',POS,e.pos)}</div>
-<div class="f"><label>ملاحظات الهوية</label><textarea class="t" dir="auto" data-ei="notes" placeholder="مثال: clean, confident, lots of breathing room">${esc(e.notes)}</textarea></div>
-<div class="acts"><button class="pri" id="psave">${I('save')}حفظ البروفايل</button>${e.isNew?'':`<button id="pdel" class="danger">${I('trash')}حذف</button>`}</div></div>`;
+m.innerHTML=`<div class="pbox"><div class="pbh"><b>${e.isNew?T('p_new'):T('p_edit')}</b><button id="pclose">${I('x')}</button></div>
+<div class="f"><label>${T('p_type')}</label><div class="opts"><div class="opt${e.type==='person'?' on':''}" role="button" data-e="type" data-v="person"><span class="oi">${I('user')}</span><span class="ol">${T('b_person')}</span></div><div class="opt${e.type==='brand'?' on':''}" role="button" data-e="type" data-v="brand"><span class="oi">${I('building')}</span><span class="ol">${T('b_brand')}</span></div></div></div>
+${inp('name',T('p_name'),T('p_name_ph'))}
+<div class="f"><label>${T('p_colors')}</label><div class="cps">${col('c1',T('p_c1'))}${col('c2',T('p_c2'))}${col('c3',T('p_c3'))}</div><div id="gprev" class="pgrad big" style="background:linear-gradient(${e.ang||135}deg,${e.c1},${e.c2})"></div>
+<div class="opts" style="margin-top:8px">${[[ '↘',135],['↓',180],['→',90],['↗',45]].map(a=>`<div class="opt${+e.ang===a[1]?' on':''}" role="button" data-e="ang" data-v="${a[1]}"><span class="ol">${X('dir')} ${a[0]}</span></div>`).join('')}</div></div>
+<div class="f"><label>${T('p_style')}</label>${chips('style',ALL[0].o,e.style)}</div>
+<div class="f"><label>${T('p_light')}</label>${chips('light',G[1].o,e.light)}</div>
+<div class="f"><label>${T('p_font')}</label>${chips('typo',TYPO,e.typo)}</div>
+${inp('sig',T('p_sig'),'@asemiano')}
+<div class="f"><label>${T('p_pos')}</label>${chips('pos',POS,e.pos)}</div>
+<div class="f"><label>${T('p_notes')}</label><textarea class="t" dir="auto" data-ei="notes" placeholder="${esc(T('p_notes_ph'))}">${esc(e.notes)}</textarea></div>
+<div class="acts"><button class="pri" id="psave">${I('save')}${T('p_save')}</button>${e.isNew?'':`<button id="pdel" class="danger">${I('trash')}${T('p_del')}</button>`}</div></div>`;
 m.classList.add('show');
 m.querySelectorAll('[data-ei]').forEach(i=>i.oninput=()=>{e[i.dataset.ei]=i.value;const g=$('#gprev');if(g)g.style.background=`linear-gradient(${e.ang||135}deg,${e.c1},${e.c2})`});
 m.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e;e[k]=(k==='ang')?+b.dataset.v:(e[k]===b.dataset.v&&k!=='type'&&k!=='ang'?'':b.dataset.v);const sc=m.querySelector('.pbox').scrollTop;renderEdit();m.querySelector('.pbox').scrollTop=sc});
 $('#pclose').onclick=()=>{st.edit=null;renderEdit()};
-$('#psave').onclick=()=>{if(!e.name.trim()){toast('اكتب اسم البروفايل');return}const o={...e};delete o.isNew;const i=st.profs.findIndex(x=>x.id===o.id);i<0?st.profs.push(o):st.profs[i]=o;saveProfs();st.prof=o.id;localStorage.setItem('bprof',o.id);applyProf(o);st.edit=null;renderEdit();build();toast('اتحفظ البروفايل ✓')};
-const dl=$('#pdel');if(dl)dl.onclick=()=>{st.profs=st.profs.filter(x=>x.id!==e.id);saveProfs();if(st.prof===e.id){st.prof='';localStorage.setItem('bprof','')}st.edit=null;renderEdit();build();toast('اتمسح')}}
+$('#psave').onclick=()=>{if(!e.name.trim()){toast(T('p_need'));return}const o={...e};delete o.isNew;const i=st.profs.findIndex(x=>x.id===o.id);i<0?st.profs.push(o):st.profs[i]=o;saveProfs();st.prof=o.id;localStorage.setItem('bprof',o.id);applyProf(o);st.edit=null;renderEdit();build();toast(T('p_saved'))};
+const dl=$('#pdel');if(dl)dl.onclick=()=>{st.profs=st.profs.filter(x=>x.id!==e.id);saveProfs();if(st.prof===e.id){st.prof='';localStorage.setItem('bprof','')}st.edit=null;renderEdit();build();toast(T('p_deleted'))}}
 function wire(){document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const k=b.dataset.c;st.cats.has(k)?st.cats.delete(k):st.cats.add(k);build()});
 document.querySelectorAll('.opt[data-g]').forEach(b=>b.onclick=ev=>{const f=ev.target.closest('.fv');const k=b.dataset.g,v=b.dataset.v;
 if(f){const key=optKey(k,v);st.fav.has(key)?st.fav.delete(key):st.fav.add(key);localStorage.setItem('bfav',JSON.stringify([...st.fav]));const sy=scrollY;build();scrollTo(0,sy);return}
@@ -199,13 +245,17 @@ document.querySelectorAll('.pchip[data-p]').forEach(b=>b.onclick=()=>{st.prof=b.
 const a=$('#padd');if(a)a.onclick=()=>openEdit();const ed=$('#pedit');if(ed)ed.onclick=()=>openEdit(cur())}
 const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
 $('#ico-out').innerHTML=I('spark');
-$('#copy').innerHTML=I('copy')+'نسخ';$('#save').innerHTML=I('save')+'احفظه في مكتبتي';$('#favp').innerHTML=I('star')+'مفضلة';$('#reset').innerHTML=I('reset')+'مسح';
-$('#copy').onclick=()=>{if(!st.out)return;navigator.clipboard.writeText(st.out).then(()=>toast('اتنسخ ✓'),()=>toast('النسخ مش متاح'))};
+function statics(){$('#copy').innerHTML=I('copy')+T('b_copy');$('#save').innerHTML=I('save')+T('b_save');$('#favp').innerHTML=I('star')+T('b_favp');$('#reset').innerHTML=I('reset')+T('b_reset');const ob=$('#olang');if(ob){ob.querySelectorAll('[data-ol]').forEach(b=>{b.classList.toggle('on',b.dataset.ol===st_ol());b.textContent=BX[UL()]['ol_'+b.dataset.ol]})}}
+statics();
+$('#copy').onclick=()=>{if(!st.out)return;navigator.clipboard.writeText(st.out).then(()=>toast(T('copied')),()=>toast(T('b_nocopy')))};
 function saveLib(fav){if(!st.out)return;const m=JSON.parse(localStorage.getItem('mine')||'[]'),cn=CATS.find(c=>st.cats.has(c[0])),id='b'+Date.now();
-m.unshift({id,cat:cn?cn[1]:'متنوع',title:(st.subject||'برومبت مخصص').slice(0,50),tool:'',desc:'تم إنشاؤه من منشئ البرومبت'+(cur()?' · '+cur().name:''),text:st.out,mine:true});localStorage.setItem('mine',JSON.stringify(m));
-if(fav){const f=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));f.add(id);localStorage.setItem('favs',JSON.stringify([...f]))}toast(fav?'اتحفظ ومتحط في المفضلة ★':'اتحفظ في "برومبتاتي" ✓')}
+m.unshift({id,cat:cn?(UL()==='ar'?cn[1]:cn[1]):'متنوع',title:(st.subject||X('untitled')).slice(0,50),tool:'',desc:X('fromb')+(cur()?' · '+cur().name:''),text:st.out,mine:true});localStorage.setItem('mine',JSON.stringify(m));
+if(fav){const f=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));f.add(id);localStorage.setItem('favs',JSON.stringify([...f]))}toast(fav?T('b_saved_fav'):T('b_saved_lib'))}
 $('#save').onclick=()=>saveLib(false);$('#favp').onclick=()=>saveLib(true);
 $('#reset').onclick=()=>{st.cats=new Set(['poster']);st.sel={};st.subject=st.head=st.notes='';st.multi.qual=new Set(['ultra detailed','sharp focus']);st.multi.neg=new Set(['distorted or garbled text','watermarks']);build()};
 $('#th').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;localStorage.setItem('theme',n)};
 if(cur())applyProf(cur());
 build();
+
+$('#olang').querySelectorAll('[data-ol]').forEach(b=>b.onclick=()=>{localStorage.setItem(OLK,b.dataset.ol);statics();gen()});
+window.onLang=()=>{statics();if(st.edit)renderEdit();build()};
