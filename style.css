@@ -14,7 +14,7 @@ button:hover{border-color:var(--a);transform:translateY(-1px)}
 .pri{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0;font-weight:700}
 .hero{padding:56px 0 24px;text-align:center}
 .hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 10px;line-height:1.25}
-.hero h1 span{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+.hero h1 span.g{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
 .hero p{color:var(--mu);max-width:640px;margin:0 auto 24px;font-size:17px}
 .search{max-width:620px;margin:auto;position:relative}
 .search input{width:100%;padding:15px 20px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:16px;outline:0}
@@ -62,3 +62,12 @@ footer img.fl{height:34px;display:block;margin:0 auto 8px;opacity:.9}
 .navlink{white-space:nowrap}
 @media(max-width:560px){.bar{gap:6px}.navlink{padding:6px 8px;font-size:13px}.logo{font-size:15px;gap:6px}.logo img{height:38px}#addBtn{padding:6px 10px;font-size:13px}}
 @media(max-width:560px){.logo{font-size:0}.logo img{height:40px}.wrap{padding:0 12px}}
+.lgb{font-weight:700;min-width:52px}
+.badge-real{display:inline-flex;background:#0b0b12cc;color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;width:fit-content;gap:6px;align-items:center;backdrop-filter:blur(6px);border:1px solid #ffffff33}
+.badge-real:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399}
+.mimg{width:100%;max-height:380px;object-fit:cover;border-radius:14px;margin:6px 0 12px;display:block}
+.exnote{color:var(--mu);font-size:13px;margin:12px 0 6px}
+[dir=ltr] .box pre{direction:ltr;text-align:left}
+.box pre.rtl{direction:rtl;text-align:right}
+.art .badge-real{filter:none;z-index:2;position:absolute;top:10px;inset-inline-start:10px}
+@media(max-width:620px){.navlink{display:none}.bar{gap:6px}.bar button{padding:8px 10px;font-size:13px}.logo{font-size:15px;gap:6px}.logo img{height:30px}.bar button{padding:7px 8px}#favBtn{font-size:12px}}
