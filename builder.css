@@ -58,3 +58,8 @@ input.t:focus,textarea.t:focus{outline:0;border-color:var(--a)}textarea.t{min-he
 .cp input{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}
 .danger{color:#f87171}
 .favs .opts,.sec .opts{gap:8px}
+.olang{display:flex;align-items:center;gap:6px;margin:0 0 10px;color:var(--mu);font-size:13px}
+.olang button{padding:5px 12px;border-radius:999px;font-size:13px}
+.olang button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.olang span{margin-inline-end:4px}
+@media(max-width:620px){.navlink{display:none}}
